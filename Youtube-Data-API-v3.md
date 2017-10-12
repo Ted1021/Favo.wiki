@@ -67,6 +67,17 @@ credential.getToken();
 - 둘째, 요청 쿼리문에 토큰을 함께 전달하는 방식
 <br>
 
+> Retrofit
+```
+@GET("youtube/v3/subscriptions")
+    Call<YoutubeSubscriptionData> subscriptionList (
+    @Header("Authorization") String auth, 
+    @Query("part") String part, 
+    @Query("maxResults") int maxResults, 
+    @Query("mine") boolean mine);
+```
+<br>
+
 # 4. 유용했던 자료
 ### 1) google OAuth 2.0 Playground
 > 복잡한 OAuth 인증과정을 단계별로 체험해 볼 수 있다. 뿐만아니라 실제 이용가능한 데모 Token 또한 얻을 수 있다.
