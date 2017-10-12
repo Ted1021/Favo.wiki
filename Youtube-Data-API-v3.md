@@ -18,23 +18,42 @@
 <br>
 
 ### 2) ___GoogleSignInOptions___ 를 이용해 사용자에게 OAuth 권한 신청
-> 사용자의 Google 계정을 선택하고, API 사용에 필요한 권한을 신청 할 수 있다. 궁극적으로 Google Credential 에 필요한 _Account_ 를 획득하는 것이 목표이다.
+> 사용자의 Google 계정을 선택하고, ___scope___ API 사용에 필요한 권한을 신청 할 수 있다. 궁극적으로 Google Credential 에 필요한 _Account_ 를 획득하는 것이 목표이다.
 <br>
-    GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
-                    .requestIdToken(getString(R.string.google_client_id))
-                    .requestScopes(new Scope(YouTubeScopes.YOUTUBE), new Scope(YouTubeScopes.YOUTUBE_READONLY), new Scope(YouTubeScopes.YOUTUBEPARTNER))
+
+```
+GoogleSignInOptions gso = new GoogleSignInOptions
+.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+.requestIdToken(getString(R.string.google_client_id))
+.requestScopes(new Scope(YouTubeScopes.YOUTUBE), 
+new Scope(YouTubeScopes.YOUTUBE_READONLY), new Scope(YouTubeScopes.YOUTUBEPARTNER))
                     .requestEmail()
                     .build();
+                    
+mGoogleApiClient = new GoogleApiClient.Builder(this)
+                .enableAutoManage(LoginActivity.this, this)
+                .addApi(Auth.GOOGLE_SIGN_IN_API, gso)
+                .build();
+```
+
 <br>
 
 ### 3) ___GoogleAccountCredential___ 을 이용해 AccessToken 획득
 > 이전 단계에서 얻어 온 Account(권한을 허용한 계정) 를 이용해 AccessToken 을 획득 할 수 있다. Token 은 ___Credential.getToken()___ 메소드를 이용해 얻을 수 있다.
 <br>
 
-            // get credential info from google account
-            GoogleAccountCredential credential = GoogleAccountCredential.usingOAuth2(getApplicationContext(), Arrays.asList(SCOPES));
-            credential.setSelectedAccount(account);
+```
+// get credential info from google account
+GoogleAccountCredential credential = GoogleAccountCredential
+.usingOAuth2(getApplicationContext(), Arrays.asList(SCOPES));
 
+credential.setSelectedAccount(account);
+
+// ...
+
+// in asynctask
+credential.getToken();
+```
 <br>
 
 ###### ___주의할 점)___ Credential.getToken() 은 반드시 ___Working Thread___ 에서 호출되어야 한다. 해당로직이 _데드락_ 을 야기할 수 있기 때문이다. 실제로 ANR을 경험하였다.
