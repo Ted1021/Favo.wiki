@@ -34,4 +34,10 @@
 ### 3. 영상 재생
 > Twitch 는 Video 나 Streaming URL 을 제공하고 있지 않기 때문에 별도의 video embedding 로직이 필요하다.
 <br>
+
+[[WebView 활용]](https://stackoverflow.com/questions/30313933/playing-twitch-tv-video-within-android-app-android-studio-development) 
+<br>
+
+[[Twitch Embedding Docs]](https://dev.twitch.tv/docs/embed#non-interactive-inline-frames-for-live-streams-and-vods)
+<br>
  
